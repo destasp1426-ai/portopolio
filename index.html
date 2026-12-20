@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Desta Saputri | Portofolio</title>
+  <meta name="description" content="Portofolio Desta Saputri, mahasiswa Pendidikan Fisika FKIP Universitas Sriwijaya.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Source+Serif+4:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#konten">Lewati ke konten</a>
+
+  <header class="site-header">
+    <div class="wrap bar">
+      <a class="brand" href="#beranda">Desta Saputri</a>
+      <nav aria-label="Navigasi utama">
+        <ul id="menu">
+          <li><a href="#tentang">Tentang</a></li>
+          <li><a href="#keahlian">Keahlian</a></li>
+          <li><a href="#proyek">Proyek</a></li>
+          <li><a href="#kontak">Kontak</a></li>
+        </ul>
+      </nav>
+      <div class="bar-actions">
+        <button class="pill-btn" id="theme-toggle" type="button" aria-pressed="false">Mode gelap</button>
+        <button class="pill-btn nav-toggle" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="konten">
+    <section class="hero" id="beranda">
+      <div class="wrap hero-grid">
+        <div>
+          <h1>Desta Saputri</h1>
+          <p class="lead">Mahasiswa Pendidikan Fisika, FKIP Universitas Sriwijaya. Saya membuat media belajar yang bisa dicoba langsung, mulai dari LMS sampai simulasi virtual.</p>
+          <p class="actions">
+            <a class="btn primary" href="#proyek">Lihat proyek</a>
+            <a class="btn" href="#kontak">Hubungi saya</a>
+          </p>
+        </div>
+        <div class="wave-panel">
+          <canvas id="wave" aria-label="Animasi gelombang sinus yang frekuensinya bisa diatur" role="img"></canvas>
+          <label for="freq">Frekuensi gelombang: <output id="freq-out" for="freq">3</output></label>
+          <input id="freq" type="range" min="1" max="10" step="1" value="3">
+        </div>
+      </div>
+    </section>
+
+    <section id="tentang">
+      <div class="wrap">
+        <h2>Tentang saya</h2>
+        <div class="bento">
+          <div class="tile span-3">
+            <p data-scrub>Mahasiswa Pendidikan Fisika FKIP Universitas Sriwijaya dengan pengalaman PDD HIMAPFIS, berfokus pada desain visual, videografi, dan pengembangan web edukatif.</p>
+            <p data-scrub>Saya senang mengubah konsep yang sulit dibayangkan menjadi tampilan yang bisa dilihat dan dicoba.</p>
+          </div>
+          <div class="tile accent">
+            <h3>Fokus</h3>
+            <p>Desain visual, videografi, web edukatif</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="keahlian">
+      <div class="wrap">
+        <h2>Keahlian</h2>
+        <div class="bento">
+          <div class="tile"><h3>Desain</h3><p>Canva, Figma</p></div>
+          <div class="tile"><h3>Video</h3><p>CapCut</p></div>
+          <div class="tile span-2"><h3>Web</h3><p>HTML, CSS, JavaScript, PHP, Laravel (dasar)</p></div>
+          <div class="tile span-4"><h3>Media pembelajaran visual</h3><p>Pictoblock (koding blok), Arduino</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="proyek">
+      <div class="wrap">
+        <h2>Proyek</h2>
+        <div class="bento">
+          <article class="tile span-2">
+            <h3>LMS (Learning Management System)</h3>
+            <p>Pengembangan Learning Management System (LMS) berbasis web untuk mendukung pembelajaran fisika, memadukan tata letak antarmuka, aset visual, dan alur materi yang mudah diakses. Ini proyek akhir saya.</p>
+          </article>
+          <article class="tile span-2 inverse">
+            <h3>Simulasi Virtual Koding Blok</h3>
+            <p>Simulasi virtual yang dibuat dengan koding blok di Pictoblock, supaya konsep fisika bisa dicoba secara interaktif.</p>
+            <a class="btn" href="https://destasaputri.github.io/grafis_fiskom/" target="_blank" rel="noopener">Buka simulasi</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="kontak">
+      <div class="wrap">
+        <h2>Kontak</h2>
+        <p>Ingin berdiskusi atau bekerja sama? Hubungi saya lewat:</p>
+        <!-- GANTI: email dan LinkedIn dengan akun milikmu; cek juga username GitHub -->
+        <p class="actions">
+          <a class="btn primary" href="mailto:destasp1426@gmail.com">Email</a>
+          <a class="btn" href="https://github.com/destasaputri" target=>GitHub</a>
+          <a class="btn" href="https://www.linkedin.com/in/Desta Saputri">LinkedIn</a>
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap"><p>&copy; <span id="year">2026</span> Desta Saputri</p></div>
+  </footer>
+
+  <!-- Library animasi (versi dikunci agar hasilnya stabil) -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/motion@11.18.2/dist/motion.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,148 @@
+/* Warna tema terang (default) */
+:root {
+  --bg: #edf2f6;
+  --surface: #ffffff;
+  --ink: #12233b;
+  --muted: #4a5b70;
+  --teal: #0b7a85;
+  --amber: #e8a317;
+  --line: #c9d5e0;
+  --glass: rgba(255, 255, 255, .72);
+}
+/* Tema gelap: diatur lewat atribut data-theme oleh script.js */
+:root[data-theme="dark"] {
+  --bg: #0e1a2b;
+  --surface: #16263d;
+  --ink: #e8eef5;
+  --muted: #9fb1c5;
+  --teal: #3cc4d0;
+  --amber: #f2b84b;
+  --line: #243a55;
+  --glass: rgba(22, 38, 61, .72);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 6rem; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 1.0625rem/1.65 "Source Serif 4", Georgia, serif;
+}
+h1, h2, h3, .brand, .btn, .pill-btn, nav a, label {
+  font-family: "Bricolage Grotesque", system-ui, sans-serif;
+}
+h2 { font-size: 2rem; margin: 0 0 1.25rem; letter-spacing: -0.02em; }
+h3 { font-size: 1.2rem; margin: 0 0 .25rem; }
+p { max-width: 62ch; margin: 0 0 1rem; }
+a { color: var(--teal); }
+.wrap { max-width: 68rem; margin: 0 auto; padding: 0 1.25rem; }
+section { padding: 3.5rem 0; }
+
+a:focus-visible, button:focus-visible, input:focus-visible {
+  outline: 3px solid var(--amber);
+  outline-offset: 3px;
+}
+.skip { position: absolute; left: -999px; }
+.skip:focus { left: 1rem; top: 1rem; background: var(--surface); padding: .5rem; z-index: 10; }
+
+/* Navigasi berbentuk pil dengan efek kaca */
+.site-header { position: sticky; top: .75rem; z-index: 5; padding: 0 .75rem; margin-top: .75rem; }
+.bar {
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap;
+  background: var(--glass);
+  -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+  border: 2px solid var(--ink);
+  border-radius: 1.75rem;
+  padding: .4rem .5rem .4rem 1.25rem;
+  max-width: 62rem;
+}
+.brand { font-weight: 800; color: var(--ink); text-decoration: none; font-size: 1.1rem; }
+nav ul { list-style: none; display: flex; gap: 1.5rem; margin: 0; padding: 0; }
+nav a { color: var(--ink); text-decoration: none; font-weight: 500; }
+nav a:hover { color: var(--teal); text-decoration: underline; }
+.bar-actions { display: flex; gap: .5rem; }
+.pill-btn {
+  background: transparent; color: var(--ink); border: 2px solid var(--ink);
+  border-radius: 999px; padding: .3rem .9rem; font-size: .95rem; font-weight: 500; cursor: pointer;
+}
+.pill-btn:hover { background: var(--amber); color: #12233b; }
+.nav-toggle { display: none; }
+
+/* Hero dengan latar kertas grafik */
+.hero {
+  padding: 4rem 0;
+  background-image:
+    linear-gradient(var(--line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: 32px 32px;
+  margin-top: -4.5rem;
+  padding-top: 8rem;
+}
+.hero-grid { display: grid; gap: 2.5rem; align-items: center; }
+h1 {
+  font-size: clamp(3rem, 10vw, 6.5rem);
+  line-height: .95; margin: 0 0 1.25rem;
+  letter-spacing: -0.04em; font-weight: 800;
+}
+.lead { font-size: 1.25rem; }
+.actions { display: flex; gap: .75rem; flex-wrap: wrap; }
+.btn {
+  display: inline-block; padding: .65rem 1.25rem;
+  border: 2px solid var(--ink); border-radius: 999px;
+  color: var(--ink); background: var(--surface);
+  text-decoration: none; font-weight: 700;
+}
+.btn.primary { background: var(--ink); color: var(--bg); }
+.btn:hover { background: var(--amber); color: #12233b; }
+
+.wave-panel { background: var(--surface); border: 2px solid var(--ink); border-radius: 1.5rem; padding: 1rem; }
+canvas { display: block; width: 100%; height: 160px; }
+.wave-panel label { display: block; margin: .75rem 0 .25rem; font-weight: 500; }
+.wave-panel input { width: 100%; accent-color: var(--teal); }
+
+/* Layout bento: grid 4 kolom dengan petak berukuran berbeda */
+.bento { display: grid; gap: 1rem; grid-template-columns: 1fr; }
+.tile {
+  background: var(--surface);
+  border: 2px solid var(--ink);
+  border-radius: 1.5rem;
+  padding: 1.5rem;
+}
+.tile p { margin: 0 0 1rem; }
+.tile p:last-child { margin-bottom: 0; }
+.tile .btn { margin-top: .5rem; }
+.tile.accent { background: var(--amber); color: #12233b; border-color: #12233b; }
+.tile.inverse { background: var(--ink); color: var(--bg); }
+
+footer { border-top: 2px solid var(--ink); padding: 1.5rem 0; color: var(--muted); }
+footer p { margin: 0; }
+
+@media (min-width: 48rem) {
+  .hero-grid { grid-template-columns: 1.2fr 1fr; }
+  .bento { grid-template-columns: repeat(4, 1fr); }
+  .span-2 { grid-column: span 2; }
+  .span-3 { grid-column: span 3; }
+  .span-4 { grid-column: span 4; }
+}
+@media (max-width: 47.99rem) {
+  .nav-toggle { display: inline-block; }
+  nav { order: 3; width: 100%; }
+  nav ul { display: none; flex-direction: column; gap: .5rem; padding: .75rem 0 .5rem; }
+  nav ul.open { display: flex; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+/* Lenis: matikan smooth scroll bawaan CSS agar tidak bentrok */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: hidden; }
+
+/* Teks yang dipecah per kata untuk animasi */
+.sr-only {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap;
+}
+.word { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .12em; margin-bottom: -.12em; }
+.word-inner { display: inline-block; will-change: transform; }
